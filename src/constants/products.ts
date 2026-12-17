@@ -1,0 +1,68 @@
+import type { Product } from "@/types/product";
+
+export const SAMPLE_BEST_SELLING_PRODUCTS: readonly Product[] = Object.freeze([
+  {
+    id: "sample-qabze-churan",
+    name: "Qabze Churan",
+    slug: "qabze-churan",
+    categoryId: "herbal-churan",
+    images: ["/images/products/qabze-churan.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-hazma-churan",
+    name: "Hazma Churan",
+    slug: "hazma-churan",
+    categoryId: "herbal-churan",
+    images: ["/images/products/hazma-churan.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-majoon-khaas-o-khas",
+    name: "Majoon Khaas-o-Khas",
+    slug: "majoon-khaas-o-khas",
+    categoryId: "herbal-majoon",
+    images: ["/images/products/majoon-khaas-o-khas.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-amla-powder",
+    name: "Amla Powder",
+    slug: "amla-powder",
+    categoryId: "herbal-powders",
+    images: ["/images/products/amla-powder.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-moringa-powder",
+    name: "Moringa Powder",
+    slug: "moringa-powder",
+    categoryId: "herbal-powders",
+    images: ["/images/products/moringa-powder.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-isabgol",
+    name: "Isabgol",
+    slug: "isabgol",
+    categoryId: "herbal-seeds",
+    images: ["/images/products/isabgol.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-kalonji",
+    name: "Kalonji",
+    slug: "kalonji",
+    categoryId: "herbal-seeds",
+    images: ["/images/products/kalonji.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+  {
+    id: "sample-mulethi-powder",
+    name: "Mulethi Powder",
+    slug: "mulethi-powder",
+    categoryId: "herbal-powders",
+    images: ["/images/products/mulethi-powder.svg"],
+    stockLabel: "Stock status unavailable",
+  },
+]);

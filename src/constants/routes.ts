@@ -1,0 +1,16 @@
+export const ROUTES = Object.freeze({
+  home: "/",
+  shop: "/shop",
+  categories: "/categories",
+  search: "/search",
+  cart: "/cart",
+  checkout: "/checkout",
+  login: "/login",
+  register: "/register",
+  account: "/account",
+  admin: "/admin",
+  privacy: "/privacy-policy",
+  terms: "/terms-and-conditions",
+  shipping: "/shipping-policy",
+  returns: "/return-policy",
+});

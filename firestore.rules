@@ -1,0 +1,144 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /productReviews/{reviewId} {
+      allow read: if resource.data.status == 'approved'
+        && resource.data.productId is string
+        && resource.data.userId is string
+        && resource.data.rating is int
+        && resource.data.rating >= 1
+        && resource.data.rating <= 5;
+
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 10
+        && request.resource.data.comment.size() <= 2000;
+
+      allow update, delete: if false;
+    }
+
+    match /customers/{customerId} {
+      allow read: if request.auth != null && request.auth.uid == customerId;
+      allow create: if request.auth != null
+        && request.auth.uid == customerId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'customer';
+      allow update: if request.auth != null
+        && request.auth.uid == customerId
+        && request.resource.data.role == 'customer'
+        && (!('accountStatus' in resource.data)
+          || ('accountStatus' in request.resource.data
+            && request.resource.data.accountStatus == resource.data.accountStatus))
+        && (!('accountStatusUpdatedAt' in resource.data)
+          || ('accountStatusUpdatedAt' in request.resource.data
+            && request.resource.data.accountStatusUpdatedAt == resource.data.accountStatusUpdatedAt))
+        && (!('accountStatusUpdatedBy' in resource.data)
+          || ('accountStatusUpdatedBy' in request.resource.data
+            && request.resource.data.accountStatusUpdatedBy == resource.data.accountStatusUpdatedBy));
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read: if request.auth != null
+        && resource.data.customerId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /orders/{orderId}/trackingEvents/{eventId} {
+      allow read: if request.auth != null
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.customerId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /orders/{orderId}/paymentEvents/{eventId} {
+      allow read: if request.auth != null
+        && get(/databases/$(database)/documents/orders/$(orderId)).data.customerId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /orderSubmissions/{submissionId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /codCollections/{orderId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /mediaAssets/{assetId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /promotionalCampaigns/{campaignId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /campaignIdentifiers/{identifier} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /promotionalBanners/{bannerId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /inventoryMovements/{movementId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /coupons/{couponId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /couponCodes/{code} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /couponUsageCounters/{couponId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /couponRedemptions/{orderId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /storeSettings/{documentId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /newsletterSubscribers/{subscriberId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /contactMessages/{messageId} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /cancellationRequests/{requestId} {
+      allow read: if request.auth != null
+        && resource.data.customerId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /products/{productId} {
+      allow read: if resource.data.status == 'active';
+      allow create, update, delete: if false;
+    }
+
+    match /categories/{categoryId} {
+      allow read: if resource.data.status == 'active';
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

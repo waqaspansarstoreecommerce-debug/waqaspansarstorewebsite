@@ -1,0 +1,17 @@
+export const ADMIN_NAVIGATION = Object.freeze([
+  { label: "Dashboard", href: "/admin", implemented: true },
+  { label: "Products", href: "/admin/products", implemented: true },
+  { label: "Categories", href: "/admin/categories", implemented: true },
+  { label: "Collections", href: "/admin/collections", implemented: true },
+  { label: "Orders", href: "/admin/orders", implemented: true },
+  { label: "Customers", href: "/admin/customers", implemented: true },
+  { label: "Reviews", href: "/admin/reviews", implemented: true },
+  { label: "Cancellation Requests", href: "/admin/cancellations", implemented: true },
+  { label: "Newsletter Subscribers", href: "/admin/newsletter", implemented: true },
+  { label: "Contact Messages", href: "/admin/messages", implemented: true },
+  { label: "Coupons", href: "/admin/coupons", implemented: true },
+  { label: "Promotions", href: "/admin/promotions", implemented: true },
+  { label: "Media Library", href: "/admin/media", implemented: true },
+  { label: "Inventory", href: "/admin/inventory", implemented: true },
+  { label: "Store Settings", href: "/admin/settings", implemented: true },
+]);

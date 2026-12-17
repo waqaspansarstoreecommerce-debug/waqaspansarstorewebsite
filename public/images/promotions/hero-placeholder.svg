@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+  <title id="title">Natural herbal botanical visual placeholder</title>
+  <desc id="desc">An editorial botanical placeholder with bowls, dried herbs and natural seeds.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F3E8"/><stop offset="1" stop-color="#DDE6D8"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#173F35" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="760" rx="48" fill="url(#bg)"/>
+  <circle cx="790" cy="120" r="220" fill="#C39A43" opacity=".10"/>
+  <circle cx="130" cy="650" r="260" fill="#173F35" opacity=".06"/>
+  <g opacity=".75" fill="none" stroke="#173F35" stroke-width="7" stroke-linecap="round">
+    <path d="M146 610c95-120 142-248 150-364"/><path d="M295 252c-80-22-116-72-132-122 73 7 122 43 132 122Z" fill="#A8BAA2" stroke="none"/><path d="M280 314c63-48 120-54 171-30-43 62-101 79-171 30Z" fill="#A8BAA2" stroke="none"/><path d="M226 410c-77-15-117-58-143-112 70-2 128 31 143 112Z" fill="#A8BAA2" stroke="none"/>
+  </g>
+  <g filter="url(#shadow)">
+    <ellipse cx="548" cy="598" rx="240" ry="58" fill="#173F35" opacity=".15"/>
+    <path d="M390 476h318l-42 126H432Z" fill="#FFFFFF" stroke="#173F35" stroke-width="8"/>
+    <ellipse cx="549" cy="476" rx="159" ry="54" fill="#E2C98A" stroke="#173F35" stroke-width="8"/>
+    <ellipse cx="549" cy="468" rx="128" ry="38" fill="#A87D3E"/>
+  </g>
+  <g fill="#173F35"><circle cx="504" cy="460" r="7"/><circle cx="538" cy="451" r="6"/><circle cx="570" cy="463" r="8"/><circle cx="608" cy="453" r="6"/><circle cx="474" cy="470" r="5"/><circle cx="628" cy="468" r="5"/></g>
+  <g filter="url(#shadow)"><ellipse cx="786" cy="600" rx="92" ry="29" fill="#173F35" opacity=".15"/><ellipse cx="786" cy="568" rx="92" ry="54" fill="#FFFFFF" stroke="#173F35" stroke-width="7"/><ellipse cx="786" cy="558" rx="71" ry="35" fill="#8C5E32"/></g>
+  <g fill="#C39A43"><circle cx="756" cy="554" r="6"/><circle cx="778" cy="545" r="5"/><circle cx="800" cy="558" r="7"/><circle cx="822" cy="549" r="5"/></g>
+  <path d="M330 138c60-18 115-10 164 25-53 42-113 51-164 25Z" fill="#A8BAA2"/><path d="M390 176c28-40 64-66 108-78-11 54-47 91-108 78Z" fill="#173F35" opacity=".75"/>
+</svg>
