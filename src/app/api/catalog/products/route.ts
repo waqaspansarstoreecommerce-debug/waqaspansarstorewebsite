@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPublicCatalogPage } from "@/services/public-catalog.service";
 import { isFirebaseAdminConfigured } from "@/lib/firebase/admin";
+import { getSanitizedFirebaseErrorDetails } from "@/lib/firebase/error-diagnostics";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -52,12 +53,7 @@ export async function GET(request: Request) {
     });
     return NextResponse.json({ success: true, ...page });
   } catch (error) {
-    const code =
-      typeof error === "object" && error !== null && "code" in error
-        ? String(error.code)
-        : "unknown";
-    const name = error instanceof Error ? error.name : "Error";
-    console.error("Public product catalog query failed.", { code, name });
+    console.error("Public product catalog query failed.", getSanitizedFirebaseErrorDetails(error));
     return NextResponse.json(
       { success: false, error: "Products are temporarily unavailable. Please try again later." },
       { status: 503 },

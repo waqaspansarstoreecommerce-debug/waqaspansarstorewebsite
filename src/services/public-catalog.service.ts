@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { getFirestore, type DocumentData, type Query, type QueryDocumentSnapshot } from "firebase-admin/firestore";
 import { getFirebaseAdminApp, isFirebaseAdminConfigured } from "@/lib/firebase/admin";
+import { getSanitizedFirebaseErrorDetails } from "@/lib/firebase/error-diagnostics";
 import type { Product } from "@/types/product";
 import type { Category } from "@/types/category";
 import type { StoreCollection } from "@/types/collection";
@@ -114,7 +115,11 @@ export const getPublicActiveCategories = cache(async (): Promise<Category[]> => 
       } satisfies Category);
     }
     return categories;
-  } catch {
+  } catch (error) {
+    console.error(
+      "Public category catalog query failed.",
+      getSanitizedFirebaseErrorDetails(error),
+    );
     return [];
   }
 });
