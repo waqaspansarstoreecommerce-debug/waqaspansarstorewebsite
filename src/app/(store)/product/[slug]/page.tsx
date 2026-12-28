@@ -105,7 +105,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           )}
 
           <p className="mt-3 text-sm text-muted">
-            {product.stockLabel ?? "Stock status unavailable"}
+            {product.stockLabel ?? "Stock status unavailable"}{product.stockQuantity !== undefined ? ` (${product.stockQuantity} available)` : ""}
           </p>
 
           {product.description ? (

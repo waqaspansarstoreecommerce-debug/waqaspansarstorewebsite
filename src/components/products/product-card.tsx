@@ -57,7 +57,7 @@ export function ProductCard({ product }: Readonly<ProductCardProps>) {
           ) : (
             <p className="text-sm font-semibold text-muted">Price available soon</p>
           )}
-          <p className="mt-1 text-xs text-muted">{product.inventoryTracked === true ? product.stockQuantity !== undefined ? product.stockQuantity > 0 ? (product.lowStockThreshold !== undefined && product.stockQuantity <= product.lowStockThreshold ? "Low stock" : "In stock") : "Out of stock" : "Stock quantity unavailable" : "Stock status unavailable"}</p>
+          <p className="mt-1 text-xs text-muted">{product.inventoryTracked === true ? product.stockQuantity !== undefined ? product.stockQuantity > 0 ? (product.lowStockThreshold !== undefined && product.stockQuantity <= product.lowStockThreshold ? `Low stock (${product.stockQuantity} available)` : `In stock (${product.stockQuantity} available)`) : "Out of stock" : "Stock quantity unavailable" : "Stock status unavailable"}</p>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-2">

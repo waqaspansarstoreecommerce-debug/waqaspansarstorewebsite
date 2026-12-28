@@ -55,6 +55,7 @@ function mapProduct(document: QueryDocumentSnapshot): Product | null {
       : [],
     status: "active",
     inventoryTracked,
+    stockQuantity,
     inStock: inventoryTracked
       ? stockQuantity !== undefined
         ? stockQuantity > 0 || allowBackorders
