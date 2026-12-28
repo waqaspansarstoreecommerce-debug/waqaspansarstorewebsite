@@ -389,7 +389,6 @@ export const getPublicActiveCollections = cache(async (): Promise<StoreCollectio
     const firestore = getFirestore(getFirebaseAdminApp());
     const snapshot = await firestore.collection("collections")
       .where("status", "==", "active")
-      .orderBy("displayOrder", "asc")
       .get();
     return snapshot.docs.flatMap((document) => {
       const data = document.data();
@@ -410,7 +409,7 @@ export const getPublicActiveCollections = cache(async (): Promise<StoreCollectio
         seoTitle: typeof data.seoTitle === "string" ? data.seoTitle : undefined,
         seoDescription: typeof data.seoDescription === "string" ? data.seoDescription : undefined,
       }];
-    });
+    }).sort((a, b) => a.displayOrder - b.displayOrder);
   } catch {
     return [];
   }
