@@ -27,7 +27,12 @@ function isFirebaseEmulatorConfigured(): boolean {
 
 function getExistingApp(projectId?: string) {
   const app = getApps().find((existingApp) => existingApp.name === "[DEFAULT]");
-  if (app && projectId && app.options.projectId !== projectId) {
+  if (
+    app &&
+    projectId &&
+    app.options.projectId &&
+    app.options.projectId !== projectId
+  ) {
     throw new Error("The existing Firebase Admin app uses a different project ID.");
   }
   return app;
@@ -55,6 +60,7 @@ export function getFirebaseAdminApp() {
   if (projectId && clientEmail && privateKey) {
     return initializeApp({
       credential: cert({ projectId, clientEmail, privateKey }),
+      projectId,
     });
   }
 
