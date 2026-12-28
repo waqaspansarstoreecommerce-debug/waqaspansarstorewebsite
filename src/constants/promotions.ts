@@ -5,7 +5,7 @@ export const DEFAULT_PROMOTION: Promotion = Object.freeze({
   title: "Discover the Natural Goodness",
   description:
     "Explore our collection of herbal ingredients and natural products at WAQAS PANSAR STORE.",
-  image: "/images/promotions/hero-placeholder.svg",
+  image: "https://res.cloudinary.com/dydq149pq/image/upload/v1798495195/waqas-pansar-store/site/hero.jpg",
   imageAlt: "Natural botanical ingredients and traditional herbal selections",
   primaryCtaText: "Shop Now",
   primaryCtaHref: "/shop",

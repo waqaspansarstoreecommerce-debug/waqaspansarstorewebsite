@@ -33,7 +33,7 @@ export function HomeHero() {
           <div className="absolute left-3 top-5 h-full w-full rounded-[1.5rem] border border-gold/40" aria-hidden="true" />
           <div className="relative aspect-[960/760] overflow-hidden rounded-[1.5rem] bg-white shadow-[var(--shadow-lg)]">
             <Image
-              src="/images/promotions/hero-placeholder.svg"
+              src="https://res.cloudinary.com/dydq149pq/image/upload/v1798495195/waqas-pansar-store/site/hero.jpg"
               alt="Natural herbal ingredients, dried botanicals and seeds"
               fill
               priority

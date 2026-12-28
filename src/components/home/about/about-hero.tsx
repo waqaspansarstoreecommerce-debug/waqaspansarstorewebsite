@@ -19,7 +19,7 @@ export function AboutHero() {
           <div className="absolute -right-3 -top-3 h-full w-full rounded-[1.25rem] border border-gold/40" aria-hidden="true" />
           <div className="relative aspect-[16/11] overflow-hidden rounded-[1.25rem] bg-white shadow-[var(--shadow-lg)]">
             <Image
-              src="/images/promotions/hero-placeholder.svg"
+              src="https://res.cloudinary.com/dydq149pq/image/upload/v1798495195/waqas-pansar-store/site/hero.jpg"
               alt="Natural botanical ingredients and herbal selections"
               fill
               priority
