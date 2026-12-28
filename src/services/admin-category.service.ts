@@ -73,7 +73,9 @@ export const adminCategoryService = Object.freeze({
       if (!asset || asset.resourceType !== "image") throw new Error("Category image must be an image asset.");
       value.image = asset.secureUrl;
     } else if (typeof value.image === "string" && value.image) {
-      throw new Error("New category images must be selected from the verified Media Library.");
+      if (!/^https:\/\/(www\.)?waqaspansar\.store\/category-images\/[a-z0-9-]+\.jpg$/.test(value.image)) {
+        throw new Error("New category images must be selected from the verified Media Library.");
+      }
     }
 
     const duplicateName = await firestore.collection("categories").where("name", "==", value.name).limit(1).get();
@@ -108,7 +110,9 @@ export const adminCategoryService = Object.freeze({
       if (!asset || asset.resourceType !== "image") throw new Error("Category image must be an image asset.");
       value.image = asset.secureUrl;
     } else if (typeof value.image === "string" && value.image && value.image !== existing.data()?.image) {
-      throw new Error("Category image changes must use the verified Media Library.");
+      if (!/^https:\/\/(www\.)?waqaspansar\.store\/category-images\/[a-z0-9-]+\.jpg$/.test(value.image)) {
+        throw new Error("Category image changes must use the verified Media Library.");
+      }
     }
 
     if (value.name && value.name !== existing.data()?.name) {
