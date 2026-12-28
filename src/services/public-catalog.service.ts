@@ -390,7 +390,6 @@ export const getPublicActiveCollections = cache(async (): Promise<StoreCollectio
     const snapshot = await firestore.collection("collections")
       .where("status", "==", "active")
       .orderBy("displayOrder", "asc")
-      .orderBy("__name__", "asc")
       .get();
     return snapshot.docs.flatMap((document) => {
       const data = document.data();
