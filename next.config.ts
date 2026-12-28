@@ -37,6 +37,16 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "www.waqaspansar.store",
+        pathname: "/category-images/**",
+      },
+      {
+        protocol: "https",
+        hostname: "waqaspansar.store",
+        pathname: "/category-images/**",
+      },
     ],
   },
   turbopack: {
