@@ -6,17 +6,19 @@ import type { Product } from "@/types/product";
 export interface CartLine {
   productSlug: string;
   quantity: number;
+  variantName?: string;
+  variantPrice?: number;
 }
 
 interface CartContextValue {
   items: CartLine[];
   itemCount: number;
   hydrated: boolean;
-  addItem: (product: Product, quantity?: number) => boolean;
-  increaseItem: (productSlug: string) => void;
-  decreaseItem: (productSlug: string) => void;
-  setItemQuantity: (productSlug: string, quantity: number) => void;
-  removeItem: (productSlug: string) => void;
+  addItem: (product: Product, quantity?: number, variant?: { name: string; price?: number }) => boolean;
+  increaseItem: (productSlug: string, variantName?: string) => void;
+  decreaseItem: (productSlug: string, variantName?: string) => void;
+  setItemQuantity: (productSlug: string, quantity: number, variantName?: string) => void;
+  removeItem: (productSlug: string, variantName?: string) => void;
   clearCart: () => void;
 }
 
@@ -30,7 +32,7 @@ function getValidStoredCart(raw: string | null): CartLine[] {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
 
-    const merged = new Map<string, number>();
+    const merged = new Map<string, CartLine>();
 
     for (const entry of parsed) {
       if (!entry || typeof entry !== "object") continue;
@@ -49,10 +51,14 @@ function getValidStoredCart(raw: string | null): CartLine[] {
         continue;
       }
 
-      merged.set(productSlug, Math.min((merged.get(productSlug) ?? 0) + quantity, 99));
+      const variantName = typeof candidate.variantName === "string" ? candidate.variantName : undefined;
+      const variantPrice = typeof candidate.variantPrice === "number" && Number.isFinite(candidate.variantPrice) ? candidate.variantPrice : undefined;
+      const key = `${productSlug}::${variantName ?? ""}`;
+      const existing = merged.get(key);
+      merged.set(key, { productSlug, variantName, variantPrice, quantity: Math.min((existing?.quantity ?? 0) + quantity, 99) });
     }
 
-    return Array.from(merged, ([productSlug, quantity]) => ({ productSlug, quantity }));
+    return Array.from(merged.values());
   } catch {
     return [];
   }
@@ -74,37 +80,37 @@ export function CartProvider({ children }: Readonly<{ children: React.ReactNode 
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [hydrated, items]);
 
-  const addItem = useCallback((product: Product, quantity = 1) => {
+  const addItem = useCallback((product: Product, quantity = 1, variant?: { name: string; price?: number }) => {
     if (product.inStock !== true || product.price === undefined) return false;
     if (!Number.isInteger(quantity) || quantity < 1) return false;
 
     setItems((current) => {
-      const existing = current.find((item) => item.productSlug === product.slug);
+      const existing = current.find((item) => item.productSlug === product.slug && item.variantName === variant?.name);
       if (existing) {
         return current.map((item) =>
-          item.productSlug === product.slug
+          item.productSlug === product.slug && item.variantName === variant?.name
             ? { ...item, quantity: Math.min(item.quantity + quantity, 99) }
             : item,
         );
       }
 
-      return [...current, { productSlug: product.slug, quantity: Math.min(quantity, 99) }];
+      return [...current, { productSlug: product.slug, quantity: Math.min(quantity, 99), variantName: variant?.name, variantPrice: variant?.price }];
     });
 
     return true;
   }, []);
 
-  const increaseItem = useCallback((productSlug: string) => {
+  const increaseItem = useCallback((productSlug: string, variantName?: string) => {
     setItems((current) =>
       current.map((item) =>
-        item.productSlug === productSlug
+        item.productSlug === productSlug && item.variantName === variantName
           ? { ...item, quantity: Math.min(item.quantity + 1, 99) }
           : item,
       ),
     );
   }, []);
 
-  const decreaseItem = useCallback((productSlug: string) => {
+  const decreaseItem = useCallback((productSlug: string, variantName?: string) => {
     setItems((current) =>
       current
         .map((item) =>
@@ -116,23 +122,23 @@ export function CartProvider({ children }: Readonly<{ children: React.ReactNode 
     );
   }, []);
 
-  const setItemQuantity = useCallback((productSlug: string, quantity: number) => {
+  const setItemQuantity = useCallback((productSlug: string, quantity: number, variantName?: string) => {
     if (!Number.isInteger(quantity) || quantity < 1) {
-      setItems((current) => current.filter((item) => item.productSlug !== productSlug));
+      setItems((current) => current.filter((item) => !(item.productSlug === productSlug && item.variantName === variantName)));
       return;
     }
 
     setItems((current) =>
       current.map((item) =>
-        item.productSlug === productSlug
+        item.productSlug === productSlug && item.variantName === variantName
           ? { ...item, quantity: Math.min(quantity, 99) }
           : item,
       ),
     );
   }, []);
 
-  const removeItem = useCallback((productSlug: string) => {
-    setItems((current) => current.filter((item) => item.productSlug !== productSlug));
+  const removeItem = useCallback((productSlug: string, variantName?: string) => {
+    setItems((current) => current.filter((item) => !(item.productSlug === productSlug && item.variantName === variantName)));
   }, []);
 
   const clearCart = useCallback(() => setItems([]), []);

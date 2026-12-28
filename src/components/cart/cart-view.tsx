@@ -64,11 +64,11 @@ export function CartView() {
     [items, products],
   );
 
-  const hasUnavailablePrice = lines.some((line) => line.product?.price === undefined);
+  const hasUnavailablePrice = lines.some((line) => (line.item.variantPrice ?? line.product?.price) === undefined);
   const hasUnavailableStock = lines.some((line) => line.product?.inStock !== true);
   const hasInvalidQuantity = items.some((item) => !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99);
   const total = lines.reduce((sum, line) => {
-    const price = line.product?.price;
+    const price = line.item.variantPrice ?? line.product?.price;
     return price === undefined ? sum : sum + price * line.item.quantity;
   }, 0);
   const checkoutBlocked = productsLoading || items.length === 0 || lines.length !== items.length ||
@@ -120,15 +120,15 @@ export function CartView() {
         <div className="grid gap-4">
           {lines.map(({ item, product }) => {
             if (!product) return (
-              <article key={item.productSlug} className="rounded-xl border border-sage-light bg-white p-4">
+              <article key={`${item.productSlug}-${item.variantName ?? ''}`} className="rounded-xl border border-sage-light bg-white p-4">
                 <p className="font-bold text-forest">{productLoadError ? "Product details unavailable" : "Product unavailable"}</p>
                 <p className="mt-1 text-xs text-muted">{productLoadError || `${item.productSlug} is not currently an active product.`}</p>
-                <button type="button" onClick={() => removeItem(item.productSlug)} className="mt-2 text-sm font-bold text-[var(--brand-danger)]">Remove from cart</button>
+                <button type="button" onClick={() => removeItem(item.productSlug, item.variantName)} className="mt-2 text-sm font-bold text-[var(--brand-danger)]">Remove from cart</button>
               </article>
             );
 
             return (
-              <article key={item.productSlug} className="grid gap-4 rounded-xl border border-sage-light bg-white p-4 sm:grid-cols-[120px_1fr]">
+              <article key={`${item.productSlug}-${item.variantName ?? ''}`} className="grid gap-4 rounded-xl border border-sage-light bg-white p-4 sm:grid-cols-[120px_1fr]">
                 <div className="relative aspect-square overflow-hidden rounded-lg bg-cream">
                   {product.images[0] ? <Image src={product.images[0]} alt={`${product.name} product`} fill sizes="120px" className="object-cover" /> : null}
                 </div>
@@ -138,33 +138,33 @@ export function CartView() {
                     <div>
                       <Link href={`/product/${product.slug}`} className="text-lg font-bold text-forest hover:underline">{product.name}</Link>
                       {product.price !== undefined ? (
-                        <p className="mt-1 text-sm font-semibold text-charcoal">{formatPKR(product.price)} each</p>
+                        <p className="mt-1 text-sm font-semibold text-charcoal">{formatPKR(item.variantPrice ?? product.price)}{item.variantName ? ` (${item.variantName})` : ''} each</p>
                       ) : (
                         <p className="mt-1 text-sm font-semibold text-muted">Price unavailable</p>
                       )}
                     </div>
-                    <button type="button" onClick={() => { removeItem(item.productSlug); setFeedback(`${product.name} removed.`); }} className="text-sm font-semibold text-[var(--brand-danger)]" aria-label={`Remove ${product.name}`}>
+                    <button type="button" onClick={() => { removeItem(item.productSlug, item.variantName); setFeedback(`${product.name} removed.`); }} className="text-sm font-semibold text-[var(--brand-danger)]" aria-label={`Remove ${product.name}`}>
                       Remove
                     </button>
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="inline-flex h-11 items-center rounded-lg border border-sage">
-                      <button type="button" onClick={() => decreaseItem(item.productSlug)} disabled={item.quantity <= 1} aria-label={`Decrease ${product.name} quantity`} className="h-full w-11 disabled:opacity-40">−</button>
+                      <button type="button" onClick={() => decreaseItem(item.productSlug, item.variantName)} disabled={item.quantity <= 1} aria-label={`Decrease ${product.name} quantity`} className="h-full w-11 disabled:opacity-40">−</button>
                       <input
                         aria-label={`${product.name} quantity`}
                         type="number"
                         min={1}
                         max={99}
                         value={item.quantity}
-                        onChange={(event) => setItemQuantity(item.productSlug, Number(event.target.value))}
+                        onChange={(event) => setItemQuantity(item.productSlug, Number(event.target.value), item.variantName)}
                         className="h-full w-14 border-x border-sage text-center text-sm font-bold"
                       />
-                      <button type="button" onClick={() => increaseItem(item.productSlug)} disabled={item.quantity >= 99} aria-label={`Increase ${product.name} quantity`} className="h-full w-11 disabled:opacity-40">+</button>
+                      <button type="button" onClick={() => increaseItem(item.productSlug, item.variantName)} disabled={item.quantity >= 99} aria-label={`Increase ${product.name} quantity`} className="h-full w-11 disabled:opacity-40">+</button>
                     </div>
 
                     <p className="text-sm font-bold text-forest">
-                      {product.price !== undefined ? `Subtotal: ${formatPKR(product.price * item.quantity)}` : "Subtotal unavailable"}
+                      {product.price !== undefined ? `Subtotal: ${formatPKR((item.variantPrice ?? product.price) * item.quantity)}` : "Subtotal unavailable"}
                     </p>
                   </div>
                 </div>
