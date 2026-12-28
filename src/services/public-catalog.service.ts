@@ -428,7 +428,6 @@ export async function getPublicCollectionBySlug(slug: string): Promise<{ collect
     const productSnapshot = await firestore.collection("products")
       .where("status", "==", "active")
       .where("collectionIds", "array-contains", document.id)
-      .orderBy("createdAt", "desc")
       .limit(100)
       .get();
     const collection: StoreCollection = {
