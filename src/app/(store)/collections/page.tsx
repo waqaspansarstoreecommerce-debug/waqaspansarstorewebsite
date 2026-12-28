@@ -4,7 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { getPublicActiveCollections } from "@/services/public-catalog.service";
 
-export const metadata: Metadata = { title: "Product Collections" };
+export const metadata: Metadata = {
+  title: "Herbal Product Collections in Karachi",
+  description: "Explore Hair & Beauty, Herbal Seeds, Herbal Herbs, Roots & Barks, Gond & Minerals, Powders & Spices, Churan & Majoon, Arq & Oils and Sharbat & Murabba collections at WAQAS PANSAR STORE, Landhi, Karachi.",
+  keywords: ["herbal collections Karachi", "jadi bootiyan", "pansari store Landhi", "WAQAS PANSAR STORE"],
+  alternates: { canonical: "/collections" },
+  robots: { index: true, follow: true },
+  openGraph: { title: "Herbal Product Collections | WAQAS PANSAR STORE", description: "Herbal hair care, seeds, jadi bootiyan, gond, powders, churan, arq, sharbat and murabba in Landhi, Karachi.", type: "website", url: "/collections" },
+};
 
 export default async function CollectionsPage() {
   await connection();

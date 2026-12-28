@@ -101,10 +101,10 @@ export const getPublicActiveCategories = cache(async (): Promise<Category[]> => 
         id: document.id,
         name,
         slug,
-        description: typeof data.fullDescription === "string"
-          ? data.fullDescription
-          : typeof data.description === "string" ? data.description
-            : typeof data.shortDescription === "string" ? data.shortDescription : undefined,
+        description: typeof data.shortDescription === "string" && data.shortDescription
+          ? data.shortDescription
+          : typeof data.fullDescription === "string" ? data.fullDescription
+            : typeof data.description === "string" ? data.description : undefined,
         shortDescription: typeof data.shortDescription === "string" ? data.shortDescription : undefined,
         fullDescription: typeof data.fullDescription === "string" ? data.fullDescription : undefined,
         image: typeof data.image === "string" && /^https:\/\//.test(data.image) ? data.image : undefined,
@@ -112,6 +112,7 @@ export const getPublicActiveCategories = cache(async (): Promise<Category[]> => 
         status: "active",
         seoTitle: typeof data.seoTitle === "string" ? data.seoTitle : undefined,
         seoDescription: typeof data.seoDescription === "string" ? data.seoDescription : undefined,
+        imageAltText: typeof data.imageAltText === "string" ? data.imageAltText : undefined,
       } satisfies Category);
     }
     return categories;

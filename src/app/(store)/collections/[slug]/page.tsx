@@ -13,7 +13,18 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   const { slug } = await params;
   const result = await getPublicCollectionBySlug(slug);
   if (!result) return { title: "Collection Not Found", robots: { index: false, follow: false } };
-  return { title: result.collection.seoTitle || result.collection.name, description: result.collection.seoDescription || result.collection.description };
+  const collection = result.collection;
+  const title = collection.seoTitle || collection.name;
+  const description = collection.seoDescription || collection.description;
+  return {
+    title,
+    description,
+    keywords: [collection.name, "WAQAS PANSAR STORE", "herbal store Karachi", "pansari store Landhi"],
+    alternates: { canonical: `/collections/${collection.slug}` },
+    robots: { index: true, follow: true },
+    openGraph: { title, description, type: "website", url: `/collections/${collection.slug}`, ...(collection.image ? { images: [{ url: collection.image, alt: collection.imageAltText || collection.name }] } : {}) },
+    twitter: { card: collection.image ? "summary_large_image" : "summary", title, description, ...(collection.image ? { images: [collection.image] } : {}) },
+  };
 }
 
 export default async function CollectionPage({ params }: CollectionPageProps) {
