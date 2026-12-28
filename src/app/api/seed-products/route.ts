@@ -39,16 +39,20 @@ export async function POST(request: Request) {
   form.set("folder", folder);
   form.set("public_id", publicId);
   form.set("signature", signature);
-  const uploadRes = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
-    method: "POST",
-    body: form,
-  });
-  const upload = (await uploadRes.json()) as { secure_url?: string; error?: { message?: string } };
-  if (!uploadRes.ok || !upload.secure_url) {
-    return NextResponse.json(
-      { ok: false, error: `cloudinary upload failed: ${upload.error?.message || uploadRes.status}` },
-      { status: 502 },
-    );
+  let imageUrl = "";
+  if (body.imageBase64) {
+    const uploadRes = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+      method: "POST",
+      body: form,
+    });
+    const upload = (await uploadRes.json()) as { secure_url?: string; error?: { message?: string } };
+    if (!uploadRes.ok || !upload.secure_url) {
+      return NextResponse.json(
+        { ok: false, error: `cloudinary upload failed: ${upload.error?.message || uploadRes.status}` },
+        { status: 502 },
+      );
+    }
+    imageUrl = upload.secure_url;
   }
 
   const firestore = getFirestore(getFirebaseAdminApp());
@@ -68,7 +72,7 @@ export async function POST(request: Request) {
       ...fields,
       categoryId,
       collectionIds: [collectionId],
-      images: [upload.secure_url],
+      ...(imageUrl ? { images: [imageUrl] } : {}),
       status: "active",
       inventoryTracked: true,
       stockQuantity: 50,
@@ -86,5 +90,5 @@ export async function POST(request: Request) {
     productIds: FieldValue.arrayUnion(product.slug),
     updatedAt: now,
   });
-  return NextResponse.json({ ok: true, slug: product.slug, image: upload.secure_url });
+  return NextResponse.json({ ok: true, slug: product.slug, image: imageUrl });
 }
