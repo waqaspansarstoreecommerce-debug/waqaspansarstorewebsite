@@ -6,7 +6,7 @@ interface PolicyPageProps {
   title: string;
   description: string;
   currentHref: string;
-  ownerConfirmations: string[];
+  ownerConfirmations?: string[];
   children: ReactNode;
 }
 
@@ -14,7 +14,6 @@ export function PolicyPage({
   title,
   description,
   currentHref,
-  ownerConfirmations,
   children,
 }: Readonly<PolicyPageProps>) {
   return (
@@ -30,21 +29,19 @@ export function PolicyPage({
       </header>
 
       <aside
-        aria-labelledby="policy-owner-confirmations"
-        className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-5 text-amber-950"
+        aria-labelledby="policy-help"
+        className="mb-8 rounded-xl border border-sage-light bg-cream p-5"
       >
-        <h2 id="policy-owner-confirmations" className="text-base font-bold">
-          Owner confirmation required before publication
+        <h2 id="policy-help" className="text-base font-bold text-forest">
+          Koi sawal hai?
         </h2>
-        <p className="mt-2 text-sm leading-6">
-          The items below are business-specific and have not yet been confirmed.
-          Please complete them before treating this policy as final.
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Is policy ke baare mein koi bhi sawal ho to WhatsApp par rabta karein:{" "}
+          <a className="font-semibold text-forest underline" href="https://wa.me/923257018470" target="_blank" rel="noopener noreferrer">
+            03257018470
+          </a>
+          . WAQAS PANSAR STORE, Shop #128, Babar Market, Landhi, Karachi.
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-6">
-          {ownerConfirmations.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       </aside>
 
       <article className="space-y-8 text-base leading-7 text-muted [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-forest [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_li]:pl-1">

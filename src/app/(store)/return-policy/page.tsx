@@ -11,13 +11,8 @@ export default function ReturnPolicyPage() {
   return (
     <PolicyPage
       title="Return, Refund, and Cancellation Policy"
-      description="This page explains the cancellation request currently supported by the website and identifies return and refund details that the store owner must confirm."
+      description="Order cancellation, returns aur refunds ke baare mein maloomat. Koi sawal ho to WhatsApp karein 03257018470 par."
       currentHref="/return-policy"
-      ownerConfirmations={[
-        "Confirm whether returns are accepted, the eligible products and condition, the return window, and the request process.",
-        "Confirm how return delivery costs, inspection, and refund timing are handled.",
-        "Confirm the refund method for an order paid by COD and the contact channel for return requests.",
-      ]}
     >
       <section>
         <h2>Order cancellation requests</h2>
@@ -34,20 +29,17 @@ export default function ReturnPolicyPage() {
           <Link className="font-semibold text-forest underline" href="/contact">
             Contact page
           </Link>
-          . The owner must confirm any cancellation cutoff or additional
-          conditions before publication.
+. Cancellation ke baare mein mazeed maloomat ke liye WhatsApp karein
+          03257018470 par.
         </p>
       </section>
 
       <section>
         <h2>Returns</h2>
         <p>
-          The website does not currently provide an online return-request
-          workflow. The store owner must confirm whether returns are accepted,
-          which items qualify, the applicable time window, item-condition
-          requirements, and how a customer should request a return. Until those
-          details are confirmed, contact the store for instructions before
-          sending an item back.
+          Return ke baare mein maloomat ke liye pehle WhatsApp karein
+          03257018470 par. Baghair rabta kiye koi item wapas na bhejein, store
+          aap ko tareeqa bata dega.
         </p>
       </section>
 
@@ -55,10 +47,8 @@ export default function ReturnPolicyPage() {
         <h2>Refunds</h2>
         <p>
           The store currently accepts Cash on Delivery (COD) only and does not
-          offer online payment. The website does not define a COD refund
-          method or timeline. The owner must confirm how any approved refund is
-          arranged and communicate those details to the customer before this
-          policy is treated as final.
+          offer online payment. Refund ke baare mein koi sawal ho to WhatsApp
+          karein 03257018470 par, store aap ko tafseel bata dega.
         </p>
       </section>
 

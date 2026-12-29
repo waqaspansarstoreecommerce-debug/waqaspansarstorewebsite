@@ -13,18 +13,12 @@ export default function ShippingPolicyPage() {
       title="Shipping and Delivery Policy"
       description="This page explains how delivery information and charges are presented for WAQAS PANSAR STORE orders."
       currentHref="/shipping-policy"
-      ownerConfirmations={[
-        "Confirm delivery areas, courier or delivery partners, and any remote-area restrictions.",
-        "Confirm current delivery estimates, delivery-attempt procedure, and how delays are communicated.",
-        "Confirm delivery charges and free-delivery eligibility match the live store settings.",
-      ]}
     >
       <section>
         <h2>Delivery area and timing</h2>
         <p>
-          Delivery is available only where the store can arrange service. The
-          owner must confirm the current delivery area and the delivery
-          providers used. Delivery timing can depend on the destination,
+          Delivery area aur timing ki maloomat ke liye order se pehle
+          WhatsApp karein 03257018470 par. Delivery timing can depend on the destination,
           availability, and delivery provider; no exact delivery timeframe is
           promised by this page. Confirmed estimates should be shown at
           checkout or communicated by the store.
@@ -36,8 +30,8 @@ export default function ShippingPolicyPage() {
         <p>
           Any delivery charge or free-delivery eligibility is determined by the
           store&apos;s current settings and is shown during checkout before an
-          order is submitted. The owner must verify those settings and confirm
-          that the displayed amount and any delivery conditions are current.
+          order is submitted. Delivery charge ke baare mein sawal ho to
+          WhatsApp karein 03257018470 par.
         </p>
       </section>
 
@@ -57,8 +51,8 @@ export default function ShippingPolicyPage() {
           Please provide a complete delivery address and a reachable telephone
           number. You can review order information and available tracking
           updates from your account when signed in. If the address or contact
-          details need correction, contact the store as soon as possible; the
-          owner must confirm whether changes can still be made after dispatch.
+          details need correction, contact the store as soon as possible on
+          WhatsApp 03257018470.
         </p>
       </section>
 

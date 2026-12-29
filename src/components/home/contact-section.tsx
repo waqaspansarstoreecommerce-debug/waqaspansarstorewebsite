@@ -28,7 +28,7 @@ function whatsappUrl(value: string): string | null {
 export async function ContactSection() {
   const settings = await getPublicStoreSettings();
   const address = [
-    settings.address.shopNumber ? `Shop #${settings.address.shopNumber}` : "",
+    settings.address.shopNumber ? (settings.address.shopNumber.startsWith("Shop") ? settings.address.shopNumber : `Shop #${settings.address.shopNumber}`) : "",
     settings.address.market,
     settings.address.area,
     settings.address.city,
@@ -104,7 +104,7 @@ export async function ContactSection() {
       </div>
 
       <p className="mt-4 text-xs leading-5 text-muted">
-        Message submission is prepared for server-side storage. Email delivery is not connected unless a verified email provider is configured.
+        Jaldi jawab ke liye WhatsApp karein: 03257018470. WAQAS PANSAR STORE, Shop #128, Babar Market, Landhi, Karachi.
       </p>
     </section>
   );

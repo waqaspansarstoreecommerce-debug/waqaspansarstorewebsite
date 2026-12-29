@@ -26,7 +26,7 @@ export async function Footer() {
   ].filter((social): social is { label: string; href: string } => Boolean(social.href));
 
   const address = [
-    settings.address.shopNumber ? `Shop #${settings.address.shopNumber}` : "",
+    settings.address.shopNumber ? (settings.address.shopNumber.startsWith("Shop") ? settings.address.shopNumber : `Shop #${settings.address.shopNumber}`) : "",
     settings.address.market,
     settings.address.area,
     settings.address.city,

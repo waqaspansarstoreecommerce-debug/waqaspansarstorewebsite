@@ -13,11 +13,6 @@ export default function TermsPage() {
       title="Terms and Conditions"
       description="These terms describe the basic rules for using the WAQAS PANSAR STORE website and submitting an order."
       currentHref="/terms-and-conditions"
-      ownerConfirmations={[
-        "Confirm the legal business identity, service area, governing jurisdiction, and effective date.",
-        "Confirm how and when an order is considered accepted and how customers are notified.",
-        "Have the final terms reviewed for the laws that apply to the store and its customers.",
-      ]}
     >
       <section>
         <h2>Using the website</h2>
@@ -56,8 +51,8 @@ export default function TermsPage() {
         <p>
           Submitting an order does not make an online payment or mark cash as
           received. The store may contact you if order details need
-          clarification. The owner must confirm the store&apos;s order
-          acceptance and customer-notification process.
+          clarification. Order ke baare mein sawal ho to WhatsApp karein
+          03257018470 par.
         </p>
       </section>
 
@@ -80,8 +75,7 @@ export default function TermsPage() {
       <section>
         <h2>Changes and contact</h2>
         <p>
-          The store may update website information or these terms. The owner
-          must confirm how changes will be dated and communicated. Questions
+          The store may update website information or these terms. Questions
           about these terms can be sent through the{" "}
           <Link className="font-semibold text-forest underline" href="/contact">
             Contact page

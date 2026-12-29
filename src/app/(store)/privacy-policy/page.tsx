@@ -13,11 +13,6 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
       description="This notice explains how information provided through the WAQAS PANSAR STORE website is used to operate the store and respond to customers."
       currentHref="/privacy-policy"
-      ownerConfirmations={[
-        "Confirm the legal business identity, privacy contact, applicable jurisdiction, and effective date.",
-        "Confirm data-retention periods and the process for access, correction, and deletion requests.",
-        "Confirm analytics, cookies, browser storage, third-party sharing, and any sale or other disclosure of customer information.",
-      ]}
     >
       <section>
         <h2>Information we receive</h2>
@@ -55,8 +50,7 @@ export default function PrivacyPolicyPage() {
           The website uses Firebase services for account and store data and
           Cloudinary for store media. Information may be processed by providers
           needed to operate those services. Delivery information should be
-          shared with a delivery provider only when needed to fulfill an order;
-          the store owner must confirm the providers currently used.
+          shared with a delivery provider only when needed to fulfill an order.
         </p>
         <p>
           Information may also be disclosed where required by applicable law.
@@ -68,9 +62,8 @@ export default function PrivacyPolicyPage() {
         <p>
           Reasonable technical and organizational measures are used to protect
           store information. No website can promise that transmission or storage
-          is completely risk-free. Retention periods and the procedure for
-          privacy requests must be confirmed by the store owner before this
-          policy is finalized.
+          is completely risk-free. Privacy ke baare mein koi sawal ho to
+          WhatsApp karein 03257018470 par.
         </p>
       </section>
 
@@ -78,9 +71,7 @@ export default function PrivacyPolicyPage() {
         <h2>Cookies and browser storage</h2>
         <p>
           The website may use browser storage or session technologies needed
-          for sign-in and shopping-cart features. The owner must confirm whether
-          analytics, advertising cookies, or other optional tracking are
-          enabled and provide any required choices or notices.
+          for sign-in and shopping-cart features.
         </p>
       </section>
 
@@ -92,9 +83,7 @@ export default function PrivacyPolicyPage() {
           <Link className="font-semibold text-forest underline" href="/contact">
             Contact page
           </Link>
-          .
-          The store owner must confirm the contact channel and applicable
-          response process.
+          {" "}ya WhatsApp karein 03257018470 par.
         </p>
       </section>
     </PolicyPage>
